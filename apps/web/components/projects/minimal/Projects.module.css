@@ -251,6 +251,15 @@
 	line-height: 1.25;
 }
 
+.notFound {
+	padding-block: clamp(64px, 12vw, 144px);
+}
+
+.root .notFound p {
+	margin-top: 16px;
+	color: var(--secondary);
+}
+
 .toolbar {
 	display: flex;
 	flex-wrap: wrap;

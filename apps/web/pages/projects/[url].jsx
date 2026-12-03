@@ -1,14 +1,20 @@
 import PagesMetaHead from '../../components/PagesMetaHead';
 import ProjectsLayout from '../../components/projects/minimal/ProjectsLayout';
 import ProjectDetail from '../../components/projects/minimal/detail/ProjectDetail';
+import { pickOverview } from '../../lib/projects';
 import { buildMoreProjects } from '../../lib/projectDetail';
 
 const API_BASE_URL = process.env.API_INTERNAL_URL || 'http://localhost:7341';
 
 function ProjectDetailPage({ project, moreProjects }) {
+	const overview = pickOverview(project.ProjectInfo?.ObjectivesDetails);
+
 	return (
 		<>
-			<PagesMetaHead title={project.title} />
+			<PagesMetaHead
+				title={`${project.title} · 이석호`}
+				description={overview || `${project.title}의 구현 과정과 사용 기술을 소개합니다.`}
+			/>
 			{/* 상세 → 상세 이동은 같은 페이지 컴포넌트를 재사용하므로, 프로젝트별로 새로 마운트해
 			    목차 위치 / 이미지 보기 상태가 이전 프로젝트에서 이어지지 않게 한다. */}
 			<ProjectDetail key={project.url} project={project} moreProjects={moreProjects} />

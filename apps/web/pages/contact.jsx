@@ -16,7 +16,10 @@ const EMPTY_CONTACT = {
 function ContactPage({ contact }) {
 	return (
 		<>
-			<PagesMetaHead title="Contact" />
+			<PagesMetaHead
+				title="연락처 · 이석호"
+				description="백엔드 개발자 이석호의 이메일과 프로젝트 및 채용 문의 창구입니다."
+			/>
 			<Contact contact={contact} />
 		</>
 	);

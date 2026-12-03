@@ -19,7 +19,10 @@ const EMPTY_ABOUT = {
 function AboutPage({ about }) {
 	return (
 		<>
-			<PagesMetaHead title="About Me" />
+			<PagesMetaHead
+				title="소개 · 이석호"
+				description="백엔드 개발자 이석호의 작업 원칙, 프로젝트 경험, 기술 스택을 소개합니다."
+			/>
 			<About about={about} />
 		</>
 	);

@@ -8,7 +8,7 @@ import {
 	summarizeSettings,
 } from '../../lib/projectsIndex';
 
-// 같은 연도 안의 제목 비교가 스크립트(한글/라틴)에 따라 갈리지 않도록 한 가지 문자 체계로 구성한다.
+// 제목순과 카테고리순의 기대 결과가 로케일에 따라 달라지지 않도록 구성한다.
 const raw = [
 	{ id: 1, title: 'Delta', category: 'Backend', headerPublishDate: '2025.03 – 2025.06' },
 	{ id: 2, title: 'alpha', category: 'Realtime', headerPublishDate: '2026.01 – 진행 중' },
@@ -21,7 +21,7 @@ const ids = (list) => list.map((p) => p.id);
 const defaults = { category: 'all', search: '', sort: 'newest' };
 
 describe('sortProjectsForIndex', () => {
-	it('연도 내림차순 → 같은 연도는 제목순, 연도가 없으면 마지막', () => {
+	it('시작 연월 내림차순, 연도가 없으면 마지막', () => {
 		expect(ids(sortProjectsForIndex(raw))).toEqual([2, 4, 1, 5, 3]);
 	});
 
@@ -31,6 +31,25 @@ describe('sortProjectsForIndex', () => {
 		expect(raw).toEqual(copy);
 		expect(sorted[0]).toBe(raw[1]);
 		expect(sorted[0]).not.toHaveProperty('year');
+	});
+
+	it('정렬 방향과 관계없이 월이나 연도가 없는 날짜는 같은 범위의 유효한 날짜 뒤에 둔다', () => {
+		const projects = [
+			[1, 'Alpha', '2025.03 – 진행 중'],
+			[2, 'Zulu', '2025.10'],
+			[3, 'Beta', '2025.10.20'],
+			[4, 'Year only', '2025'],
+			[5, 'Unknown', ''],
+			[6, 'Older', '2024.12'],
+			[7, 'Invalid month', '2025.13'],
+			[8, 'April', '2025-04'],
+		].map(([id, title, headerPublishDate]) => ({ id, title, headerPublishDate }));
+		const newest = sortProjectsForIndex(projects);
+
+		expect(ids(newest)).toEqual([3, 2, 8, 1, 7, 4, 6, 5]);
+		expect(ids(applyFilters(decorateProjects(newest), { ...defaults, sort: 'oldest' }))).toEqual([
+			6, 1, 8, 3, 2, 7, 4, 5,
+		]);
 	});
 });
 
@@ -54,8 +73,8 @@ describe('applyFilters', () => {
 		expect(ids(applyFilters(decorated, defaults))).toEqual([2, 4, 1, 5, 3]);
 	});
 
-	it('오래된순 / 이름순 / 카테고리순은 기존 localeCompare 규칙을 따름', () => {
-		expect(ids(applyFilters(decorated, { ...defaults, sort: 'oldest' }))).toEqual([3, 5, 4, 1, 2]);
+	it('오래된순은 시작 연월을 따르고 이름순과 카테고리순은 기존 규칙을 따름', () => {
+		expect(ids(applyFilters(decorated, { ...defaults, sort: 'oldest' }))).toEqual([5, 1, 4, 2, 3]);
 		expect(ids(applyFilters(decorated, { ...defaults, sort: 'az' }))).toEqual([2, 4, 3, 1, 5]);
 		expect(ids(applyFilters(decorated, { ...defaults, sort: 'cat' }))).toEqual([3, 1, 4, 2, 5]);
 	});

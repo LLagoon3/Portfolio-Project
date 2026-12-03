@@ -102,16 +102,16 @@ function choose(container, name, value) {
 	});
 }
 
-// en 기본 로케일(서버)에서의 최신순: 연도 내림차순, 같은 연도는 라틴 → 한글 순.
+// 서버에서 계산한 시작 연월 내림차순.
 const NEWEST = [
 	'agent-messenger-contribution',
 	'daiso-mcp-contribution',
 	'internal-operations-mcp-platform',
-	'custom-web-framework',
 	'classup-pre-consultation',
 	'classup-student-timer',
-	'cats-chatbot',
+	'custom-web-framework',
 	'betting-duck',
+	'cats-chatbot',
 ];
 
 // 모바일 메뉴 폭 판단(matchMedia)을 흉내 낸다. set(false) 는 데스크톱 폭으로 넓어진 것.
@@ -243,14 +243,14 @@ describe('검색', () => {
 	it('제목/카테고리로 좁히고, 번호는 유지하며 결과 수를 보조기기에만 알림', () => {
 		const { container } = renderPage(props);
 		typeInto(searchInput(container), '타이머');
-		expect(numbers(container)).toEqual([['classup-student-timer', '06']]);
+		expect(numbers(container)).toEqual([['classup-student-timer', '05']]);
 		expect(status(container)).toHaveTextContent('1개 프로젝트');
 
 		typeInto(searchInput(container), 'backend');
 		expect(numbers(container)).toEqual([
-			['classup-pre-consultation', '05'],
-			['classup-student-timer', '06'],
-			['cats-chatbot', '07'],
+			['classup-pre-consultation', '04'],
+			['classup-student-timer', '05'],
+			['cats-chatbot', '08'],
 		]);
 		expect(status(container)).toHaveTextContent('3개 프로젝트');
 
@@ -337,20 +337,20 @@ describe('보기 설정', () => {
 		expect(status(container)).toHaveTextContent('2개 프로젝트');
 	});
 
-	it('정렬 4종은 기존 규칙을 따르고 번호는 항목을 따라감', () => {
+	it('시작 연월 또는 이름과 카테고리로 정렬하고 번호는 항목을 따라감', () => {
 		const { container } = renderPage(props);
 		click(settingsToggle(container));
 
 		choose(container, 'sort', 'oldest');
 		expect(numbers(container)).toEqual([
-			['cats-chatbot', '07'],
-			['betting-duck', '08'],
-			['custom-web-framework', '04'],
-			['classup-pre-consultation', '05'],
-			['classup-student-timer', '06'],
-			['agent-messenger-contribution', '01'],
-			['daiso-mcp-contribution', '02'],
+			['cats-chatbot', '08'],
+			['betting-duck', '07'],
+			['custom-web-framework', '06'],
+			['classup-student-timer', '05'],
+			['classup-pre-consultation', '04'],
 			['internal-operations-mcp-platform', '03'],
+			['daiso-mcp-contribution', '02'],
+			['agent-messenger-contribution', '01'],
 		]);
 
 		choose(container, 'sort', 'az');
@@ -557,8 +557,13 @@ describe('헤더 상호작용', () => {
 
 describe('hydration', () => {
 	it('브라우저 기본 로케일이 서버와 달라도 서버 HTML 과 같은 순서/번호로 hydrate', async () => {
+		// 같은 달에 시작한 항목을 만들어 제목순 동률 처리의 로케일 차이를 확인한다.
+		const sameMonthProjects = apiProjects.map((project) =>
+			project.url === 'daiso-mcp-contribution' ? { ...project, headerPublishDate: '2026.04' } : project,
+		);
+		const serverProps = await loadProps(sameMonthProjects);
 		// 서버(en)에서 렌더한 HTML
-		const html = renderToString(page(props));
+		const html = renderToString(page(serverProps));
 		// jsdom 에서 서버 렌더를 돌릴 때 next/head 가 내는 useLayoutEffect 경고는 테스트 환경 탓이라 비운다.
 		console.error.mockClear();
 		const container = document.createElement('div');
@@ -570,12 +575,12 @@ describe('hydration', () => {
 		// 한국어 브라우저처럼 한글을 라틴보다 앞에 두는 기본 정렬로 바꾼 뒤 hydrate.
 		useDefaultCollation('ko');
 		// 브라우저에서 다시 정렬했다면 순서가 달라졌을 상황인지 먼저 확인한다.
-		expect(sortProjectsForIndex(apiProjects).map((p) => p.url)).not.toEqual(NEWEST);
+		expect(sortProjectsForIndex(sameMonthProjects).map((p) => p.url)).not.toEqual(serverOrder);
 
 		const recoverable = jest.fn();
 		let root;
 		await act(async () => {
-			root = hydrateRoot(container, page(props), {
+			root = hydrateRoot(container, page(serverProps), {
 				onRecoverableError: recoverable,
 			});
 		});

@@ -515,8 +515,12 @@
 	}
 
 	.page .paragraph,
-	.page .intro,
 	.page .entryBody {
+		font-size: 1rem;
+		line-height: 1.75;
+	}
+
+	.page .intro {
 		font-size: 15px;
 	}
 
@@ -554,7 +558,8 @@
 	}
 
 	.page .date {
-		line-height: 20px;
+		font-size: 0.875rem;
+		line-height: 1.55;
 		margin-bottom: 4px;
 	}
 

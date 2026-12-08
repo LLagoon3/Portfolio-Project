@@ -782,8 +782,19 @@
 		gap: 24px;
 	}
 
+	.detail .gallery figcaption {
+		font-size: 0.875rem;
+		line-height: 1.55;
+	}
+
 	.step {
 		padding: 24px 0;
+	}
+
+	.detail .kind {
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--secondary);
 	}
 
 	.detail .stepTitle {
@@ -791,7 +802,8 @@
 	}
 
 	.prose {
-		font-size: 15px;
+		font-size: 1rem;
+		line-height: 1.75;
 	}
 
 	.detail .statValue {

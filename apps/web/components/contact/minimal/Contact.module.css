@@ -706,6 +706,11 @@
 		display: block;
 	}
 
+	.direct dt {
+		font-size: 0.875rem;
+		line-height: 1.55;
+	}
+
 	.directRow,
 	.directRow:first-child {
 		padding: 16px 0;

@@ -447,6 +447,14 @@
 }
 
 /* ── Responsive (Projects.module.css 와 같은 1050 / 700px 기준) ── */
+/* 섹션 제목 열이 남는 좁은 PC 화면에서 수치 라벨의 너비를 확보한다. */
+@media (min-width: 1051px) and (max-width: 1160px) {
+	.stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 24px;
+	}
+}
+
 @media (max-width: 1050px) {
 	.hero {
 		grid-template-columns: 200px minmax(0, 1fr);
@@ -515,8 +523,12 @@
 	}
 
 	.page .paragraph,
-	.page .intro,
 	.page .entryBody {
+		font-size: 1rem;
+		line-height: 1.75;
+	}
+
+	.page .intro {
 		font-size: 15px;
 	}
 
@@ -554,7 +566,8 @@
 	}
 
 	.page .date {
-		line-height: 20px;
+		font-size: 0.875rem;
+		line-height: 1.55;
 		margin-bottom: 4px;
 	}
 

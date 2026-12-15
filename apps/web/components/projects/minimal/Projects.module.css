@@ -283,7 +283,7 @@
 	padding: 0 16px 0 44px;
 	background: transparent;
 	color: var(--text);
-	font-size: 14px;
+	font-size: 1rem;
 	line-height: normal;
 	box-shadow: none;
 	transition: border-color 160ms var(--ease);
@@ -551,19 +551,20 @@
 	line-height: 20px;
 }
 
+.projectCategory,
+.projectYear {
+	color: var(--secondary);
+	font-size: 0.8125rem;
+	line-height: 20px;
+}
+
 .projectCategory {
 	grid-area: category;
-	color: var(--muted);
-	font-size: 12px;
-	line-height: 20px;
 	overflow-wrap: anywhere;
 }
 
 .projectYear {
 	grid-area: year;
-	color: var(--muted);
-	font-size: 12px;
-	line-height: 20px;
 }
 
 .root .projectTitle {
@@ -609,14 +610,8 @@
 	align-items: center;
 }
 
-.isList .projectCategory {
-	font-size: 13px;
-	color: var(--secondary);
-}
-
 .isList .projectYear {
 	text-align: right;
-	font-size: 13px;
 }
 
 .isList .projectArrow {
@@ -820,9 +815,11 @@
 		align-self: center;
 	}
 
-	.isList .projectCategory,
-	.isList .projectYear {
-		font-size: 12px;
+	.projects .projectIndex,
+	.projects .projectCategory,
+	.projects .projectYear {
+		font-size: 0.8125rem;
+		line-height: 1.55;
 	}
 
 	.empty {

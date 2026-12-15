@@ -710,16 +710,16 @@
 		border-left: 0;
 	}
 
-	.toc a[aria-current='true'] {
-		color: var(--secondary);
-	}
-
-	.toc a[aria-current='true']:hover {
-		color: var(--text);
-	}
-
 	.more a {
 		grid-template-columns: 96px minmax(0, 1fr) minmax(0, 180px) 40px 18px;
+	}
+}
+
+@media (min-width: 701px) and (max-width: 1050px) {
+	.toc a[aria-current='true'] {
+		font-weight: 600;
+		text-decoration: underline 2px var(--accent);
+		text-underline-offset: 6px;
 	}
 }
 
@@ -761,6 +761,10 @@
 
 	.toc ul {
 		gap: 0 16px;
+	}
+
+	.toc a[aria-current='true']:not(:hover) {
+		color: var(--secondary);
 	}
 
 	.section + .section {

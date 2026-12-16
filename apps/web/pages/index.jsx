@@ -25,7 +25,7 @@ async function fetchJsonSafe(path) {
 export default function Home({ projects, about }) {
 	return (
 		<>
-			<PagesMetaHead title="Home" />
+			<PagesMetaHead />
 			<HomeHero role={about?.tagline} />
 			{/* API 순서 그대로 앞의 6개만 노출. 검색은 전체 목록에서 찾아 최대 6개까지 보여 준다. */}
 			<HomeProjects projects={projects} displayLimit={HOME_PROJECT_LIMIT} />

@@ -8,7 +8,10 @@ const API_BASE_URL = process.env.API_INTERNAL_URL || 'http://localhost:7341';
 function ProjectsIndex({ projects }) {
 	return (
 		<>
-			<PagesMetaHead title="Projects" />
+			<PagesMetaHead
+				title="프로젝트 · 이석호"
+				description="이석호가 구현한 백엔드 프로젝트와 오픈소스 기여를 살펴보세요."
+			/>
 			<ProjectsBrowser projects={projects} />
 		</>
 	);

@@ -152,7 +152,7 @@ describe('buildMoreProjects', () => {
 		['manufacturing-pop-monitoring', '제조 공정 POP 모니터링 시스템', 'Backend / Manufacturing / Performance', '2026.01 – 2026.08'],
 	].map(([url, title, category, headerPublishDate], i) => ({ id: i + 1, url, title, category, img: '', headerPublishDate }));
 	// en 기본 로케일의 목록 최신순:
-	// agent-messenger, DAISO, OpenClaw, 사내 MCP, 제조 POP, 커스텀 웹, 클래스업
+	// agent-messenger, DAISO, OpenClaw, 사내 MCP, 제조 POP, 클래스업, 커스텀 웹
 	const project = (url) => list.find((p) => p.url === url);
 	const rows = (url) => buildMoreProjects(project(url), list).map((row) => [row.relation, row.url]);
 
@@ -164,7 +164,7 @@ describe('buildMoreProjects', () => {
 		]);
 		expect(rows('manufacturing-pop-monitoring')).toEqual([
 			['previous', 'internal-operations-mcp-platform'],
-			['next', 'custom-web-framework'],
+			['next', 'classup-pre-consultation'],
 		]);
 	});
 
@@ -173,7 +173,7 @@ describe('buildMoreProjects', () => {
 			['related', 'daiso-mcp-contribution'],
 			['related', 'openclaw-contribution'],
 		]);
-		expect(rows('classup-pre-consultation')).toEqual([['previous', 'custom-web-framework']]);
+		expect(rows('custom-web-framework')).toEqual([['previous', 'classup-pre-consultation']]);
 	});
 
 	it('행에는 화면에 필요한 값만 담고 연도는 parseYear 로 계산', () => {

@@ -19,18 +19,33 @@ export const VIEW_OPTIONS = [
 	{ value: 'list', label: '목록', icon: 'list' },
 ];
 
-// 기존 최신순 규칙: 연도 내림차순 → 같은 연도는 제목 localeCompare.
-function compareNewest(a, b) {
-	return (b.year || '').localeCompare(a.year || '') || a.title.localeCompare(b.title);
+function getStartDate(headerPublishDate) {
+	const year = parseYear(headerPublishDate);
+	const month = /^\d{4}[./-](0?[1-9]|1[0-2])(?=$|[./\s–—-])/.exec(headerPublishDate ?? '')?.[1];
+	return { year, month: Number(month ?? 0) };
+}
+
+function compareDatePart(a, b, direction) {
+	// 연도나 월이 없는 항목은 정렬 방향과 관계없이 뒤에 둔다.
+	if (!a || !b) return Number(!a) - Number(!b);
+	return direction * (a - b);
+}
+
+function compareStartDate(a, b, direction) {
+	return (
+		compareDatePart(a.year, b.year, direction) ||
+		compareDatePart(a.month, b.month, direction) ||
+		a.title.localeCompare(b.title)
+	);
 }
 
 // getServerSideProps 에서 한 번만 호출해 props 를 기본(최신순) 순서로 내려 보낸다.
 // localeCompare 는 실행 환경의 기본 로케일을 따르므로, 브라우저에서 다시 정렬하면
 // 서버 HTML 과 순서/번호가 달라져 hydration 이 어긋날 수 있다.
 export function sortProjectsForIndex(projects) {
-	return [...projects]
-		.map((project) => ({ project, title: project.title, year: parseYear(project.headerPublishDate) }))
-		.sort(compareNewest)
+	return projects
+		.map((project) => ({ project, title: project.title, ...getStartDate(project.headerPublishDate) }))
+		.sort((a, b) => compareStartDate(a, b, -1))
 		.map(({ project }) => project);
 }
 
@@ -39,7 +54,7 @@ export function sortProjectsForIndex(projects) {
 export function decorateProjects(projects) {
 	return projects.map((project, index) => ({
 		...project,
-		year: parseYear(project.headerPublishDate),
+		...getStartDate(project.headerPublishDate),
 		number: index + 1,
 	}));
 }
@@ -55,9 +70,7 @@ export function applyFilters(projects, { category, search, sort }) {
 
 	switch (sort) {
 		case 'oldest':
-			return list.sort(
-				(a, b) => (a.year || '').localeCompare(b.year || '') || a.title.localeCompare(b.title),
-			);
+			return list.sort((a, b) => compareStartDate(a, b, 1));
 		case 'az':
 			return list.sort((a, b) => a.title.localeCompare(b.title));
 		case 'cat':

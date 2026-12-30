@@ -45,3 +45,15 @@ Docker runner에도 이 시작 파일이 포함된다. Next 내부 파일을 수
 
 참고: [Next 16 업그레이드](https://nextjs.org/docs/pages/guides/upgrading/version-16),
 [커스텀 서버](https://nextjs.org/docs/pages/guides/custom-server).
+
+## 웹 의존성 보안 정리
+
+- `@tailwindcss/typography` 0.5.19는 내부 파서를 6.0.10으로 고정하므로,
+  루트 `overrides`에서 해당 플러그인의 `postcss-selector-parser`만 6.1.6으로
+  지정한다. 플러그인 버전 변경 시 이 override도 다시 검토한다.
+- 현재 페이지에서 참조하지 않는 이전 `clientsData.js` 템플릿과 웹의 `uuid`
+  의존성을 제거한다. API의 UUID 의존성 및 데이터베이스 ID 체계는 유지한다.
+- CI와 Docker는 루트 워크스페이스 잠금 파일을 사용한다. Next 13·UUID 8 정보가
+  남아 있던 미사용 `apps/web/package-lock.json`은 제거한다.
+- 검증 시 생성된 CSS를 변경 전과 비교하고, 최종 운영 이미지에서
+  `npm audit --workspace=apps/web --omit=dev`를 확인한다.

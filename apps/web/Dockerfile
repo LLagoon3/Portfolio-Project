@@ -1,5 +1,8 @@
 # ── Stage 1: Install & Build ─────────────────────────────────────────
-FROM node:24-alpine AS builder
+# JS 빌드는 빌더의 네이티브 CPU에서 실행한다. ARM 에뮬레이션에서
+# 개발 의존성의 native postinstall이 멈추는 것을 방지한다.
+# runner는 대상 CPU에서 npm ci 하므로 운영용 native 모듈은 대상에 맞게 설치된다.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
 
 WORKDIR /app
 

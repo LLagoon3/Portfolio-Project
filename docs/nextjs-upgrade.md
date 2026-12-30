@@ -6,6 +6,10 @@
   React Compiler는 사용하지 않는다. 기존 React 18의 effect/ref 코드를 유지하기
   위해 새 Compiler 전용 `set-state-in-effect`, `refs` 규칙만 비활성화한다.
 - 이미지의 작은 해상도 목록과 최소 캐시 시간은 Next 13 설정을 명시적으로 유지한다.
+- Docker의 JS 빌드 단계는 `BUILDPLATFORM`에서 실행한다. ARM 에뮬레이션에서
+  개발 의존성의 native postinstall이 `Illegal instruction`으로 멈추는 것을 피한다.
+  운영 runner의 `npm ci --omit=dev`는 대상 CPU에서 실행하므로 운영 native 모듈은
+  각 대상에 맞게 설치된다. 현재 방식은 standalone 출력 대신 전체 운영 의존성을 사용한다.
 - React 18은 Next 16에서 사용 가능하지만 deprecated 상태이며 Next 17 전환 전
   별도의 React 19 호환성 검증이 필요하다.
 

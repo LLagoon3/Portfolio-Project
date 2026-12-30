@@ -1,5 +1,7 @@
 # ── Stage 1: Install & Build ─────────────────────────────────────────
-FROM node:24-alpine AS builder
+# TypeScript 빌드는 빌더의 네이티브 CPU에서 실행한다.
+# 운영 runner의 native 의존성은 기존처럼 대상 CPU에 맞춰 설치한다.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
 
 WORKDIR /app
 

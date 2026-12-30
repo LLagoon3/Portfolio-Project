@@ -57,3 +57,6 @@ Docker runner에도 이 시작 파일이 포함된다. Next 내부 파일을 수
   남아 있던 미사용 `apps/web/package-lock.json`은 제거한다.
 - 검증 시 생성된 CSS를 변경 전과 비교하고, 최종 운영 이미지에서
   `npm audit --workspace=apps/web --omit=dev`를 확인한다.
+- API의 TypeScript 빌드도 `BUILDPLATFORM`에서 수행해 멀티 아키텍처 빌드 중
+  개발 의존성을 에뮬레이션으로 설치하는 지연을 줄인다. 운영 runner는 기존처럼
+  대상 CPU에서 운영 의존성을 설치한다.

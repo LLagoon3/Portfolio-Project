@@ -41,6 +41,7 @@ RUN npm ci --workspace=apps/web --include-workspace-root --omit=dev
 COPY --from=builder /app/apps/web/.next apps/web/.next
 COPY --from=builder /app/apps/web/public apps/web/public
 COPY --from=builder /app/apps/web/next.config.js apps/web/next.config.js
+COPY --from=builder /app/apps/web/server.cjs apps/web/server.cjs
 
 EXPOSE 7340
 

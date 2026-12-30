@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ThrottlerGuard } from '@nestjs/throttler';
 import { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
@@ -25,10 +26,12 @@ export class AuthController {
   ) {}
 
   @Post('login')
+  @UseGuards(ThrottlerGuard)
   @HttpCode(200)
   @ApiOperation({ summary: '어드민 비밀번호 로그인' })
   @ApiResponse({ status: 200 })
   @ApiResponse({ status: 401, description: '비밀번호 불일치' })
+  @ApiResponse({ status: 429, description: '로그인 시도 제한, Retry-After 이후 재시도' })
   async login(
     @Body() dto: LoginDto,
     @Res({ passthrough: true }) res: Response,

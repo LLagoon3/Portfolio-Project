@@ -46,6 +46,10 @@ class EnvironmentVariables {
   @IsString()
   DB_DATABASE: string = 'portfolio';
 
+  @IsOptional()
+  @IsString()
+  DB_SERVER_PUBLIC_KEY_BASE64?: string;
+
   @IsString()
   @IsNotEmpty()
   ADMIN_PASSWORD_HASH!: string;

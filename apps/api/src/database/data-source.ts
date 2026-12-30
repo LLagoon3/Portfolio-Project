@@ -1,6 +1,7 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import { join } from 'node:path';
+import { mysqlConnectionExtra } from '../config/mysql-connection-options';
 
 const isCompiled = __filename.endsWith('.js');
 const srcExt = isCompiled ? 'js' : 'ts';
@@ -22,6 +23,7 @@ export const AppDataSource = new DataSource({
   username: requireEnv('DB_USERNAME'),
   password: requireEnv('DB_PASSWORD'),
   database: requireEnv('DB_DATABASE'),
+  extra: mysqlConnectionExtra(process.env.DB_SERVER_PUBLIC_KEY_BASE64),
   entities: [join(__dirname, '..', 'modules', '**', `*.entity.${srcExt}`)],
   migrations: [join(__dirname, 'migrations', `*.${srcExt}`)],
   synchronize: false,

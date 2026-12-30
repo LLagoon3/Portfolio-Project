@@ -15,6 +15,7 @@ import databaseConfig from '../config/database.config';
         username: config.get<string>('database.username'),
         password: config.get<string>('database.password'),
         database: config.get<string>('database.database'),
+        extra: config.get<Record<string, unknown>>('database.extra'),
         autoLoadEntities: true,
         synchronize: config.get<boolean>('database.synchronize'),
         // database.config.ts 에 정의된 migrations / migrationsRun 옵션을 useFactory
